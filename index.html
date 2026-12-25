@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Снежки</title>
-<meta name="claude:search" content="Браузерная аркада «Снежки» в духе старых телефонных игр. Игрок бегает внизу экрана, держит кнопку, чтобы задать дальность броска, выбирает снаряд и выбивает соперников и боссов в пяти зимних районах; местность меняется прямо в бою, а сосульки, деревья, окна и тонкий лёд можно обрушить на соперников. Можно играть одной рукой. Есть карта, лавка, гардероб с шапками и куртками, суперприёмы. Snowball fight game, works on phone and desktop.">
+<meta name="claude:search" content="Браузерная аркада «Снежки» в духе старых телефонных игр. Игрок бегает внизу экрана, держит кнопку, чтобы задать дальность броска, выбирает снаряд и выбивает соперников и боссов в пяти зимних районах; местность меняется прямо в бою, а сосульки, деревья, окна и тонкий лёд можно обрушить на соперников. Можно играть одной рукой. Есть звёзды за бои и бесконечный режим с усилениями. Есть карта, лавка, гардероб с шапками и куртками, суперприёмы. Snowball fight game, works on phone and desktop.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Снежки">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#12386b">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Russo+One&display=swap">
 <style>
 :root{color-scheme:light;--ink:#10264a;--snow:#fff;--red:#d92b3f;--redd:#98152a;--sun:#ffc933;--sund:#c98a00;--blue:#2a78c9;--blued:#174b86;--night:#12386b;
@@ -38,7 +39,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .hap input{position:absolute;inset:0;width:100%;height:100%;margin:0}
 .hap.off{width:1px;height:1px;inset:auto;pointer-events:none}
 #sp,#th{position:relative;display:grid;place-items:center;font-weight:700;cursor:pointer;touch-action:none}
-#wv{display:flex;gap:5px}#wv u{width:22px;height:7px;border-radius:4px;background:#fff;border:2px solid var(--ink);box-sizing:content-box}#wv .d{background:var(--ink)}#wv .c{background:var(--sun)}
+#wv{display:flex;gap:5px}#wv u{width:22px;height:7px;border-radius:4px;background:#fff;border:2px solid var(--ink);box-sizing:content-box}#wv b{color:#fff;background:var(--ink);border-radius:8px;padding:2px 9px;font-size:14px}#wv .d{background:var(--ink)}#wv .c{background:var(--sun)}
 #wear{background:#e4f1fb}
 #pv{display:block;width:min(620px,100%);height:clamp(150px,27vh,230px);margin:0 auto;border-radius:20px;position:sticky;top:0;z-index:1;box-shadow:0 4px 0 #9dbbd8}
 #wopts{max-width:620px;margin:0 auto}#wopts h2{font-size:19px;margin:17px 0 8px}
@@ -107,8 +108,7 @@ body.one.wide #sp,body.one.wide #ammo{grid-row:1}body.one.wide #ammo{grid-column
 .pl.next b{background:var(--red)}
 .pl.lock{filter:grayscale(1);opacity:.55;cursor:default}
 .pl i{display:flex;justify-content:center;gap:5px;margin-top:5px}
-.pl i u{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
-.pl i u.d{background:var(--sun)}
+.pl i{font-style:normal;font-size:15px}
 #shop{background:#8d2036;color:#fff}
 #goods{max-width:620px;margin:0 auto;display:grid;gap:9px}
 #goods h2{font-size:20px;margin-top:9px;color:var(--sun)}
@@ -119,6 +119,12 @@ body.one.wide #sp,body.one.wide #ammo{grid-row:1}body.one.wide #ammo{grid-column
 .veil{display:grid;place-items:center;background:rgba(10,28,58,.72)}
 .card{background:#fff;border-radius:24px;padding:24px 22px;width:min(380px,100%);display:grid;gap:14px;text-align:center}
 .card h2{font-size:34px}.card p{margin:0}
+.card{grid-template-columns:1fr 1fr}.card>*{grid-column:1/-1}.card .half{grid-column:auto;font-size:17px;padding:0 6px}
+.big small{display:block;font:500 13px/1.3 Rubik,sans-serif;margin-top:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px;padding:0 16px;text-align:left}.row em{font:400 20px/1 Rubik,system-ui,sans-serif;color:#e0a000;white-space:nowrap}.big.row:not(.w) em{color:var(--sun)}.row s{text-decoration:none;opacity:.35;color:#5b6b80}.big.row:not(.w) s{color:#fff}
+.perk{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;text-align:left;padding:8px 14px;background:#fff3cf;color:var(--ink);box-shadow:0 5px 0 var(--sund);font-size:18px}.perk img{width:46px;height:46px}
+@media (max-height:430px){.card:has(.perk){width:min(760px,94vw);grid-template-columns:repeat(3,1fr)}.card:has(.perk) .perk{grid-column:auto;align-content:start}}
+.stars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px;line-height:1.25}.stars b{display:block;font-size:46px;line-height:1;color:#d5dde6}.stars .y b{color:var(--sun);-webkit-text-stroke:2px var(--ink)}
 .card ul{margin:0;padding:0;list-style:none;text-align:left;display:grid;gap:10px}
 #say{position:absolute;left:12px;right:12px;top:calc(76px + var(--st));text-align:center;pointer-events:none}
 #say span{display:inline-block;max-width:min(236px,64vw);background:#fff;border-radius:14px;padding:9px 14px;font-weight:700;font-size:15px;line-height:1.25}
@@ -214,7 +220,7 @@ const PATS=[['plain','Без узора',0],['stripe','Полоски',50],['sta
 
 /* ---------- сохранение: по одному браузеру ---------- */
 const KEY='snezhki1';
-let S={gold:40,done:0,bag:{boot:1,ice:2,stone:1,big:1,tea:1,orange:0,pie:0},up:{coat:0,arm:0},snd:true,vib:true,one:false,look:{hat:'pom',pat:'plain',hc:0,cc:1,sc:2,sk:0},own:['pom','plain']};
+let S={gold:40,done:0,bag:{boot:1,ice:2,stone:1,big:1,tea:1,orange:0,pie:0},up:{coat:0,arm:0},snd:true,vib:true,one:false,mus:true,st:[],best:0,seen:{},look:{hat:'pom',pat:'plain',hc:0,cc:1,sc:2,sk:0},own:['pom','plain']};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o){
  if(o.bag&&o.bag.frost!==undefined){o.bag.stone=(o.bag.stone||0)+o.bag.frost;delete o.bag.frost} // в первой версии вместо камня была заморозка
  S={...S,...o,bag:{...S.bag,...o.bag},up:{...S.up,...o.up},look:{...S.look,...o.look},own:o.own||S.own}}}catch(e){}
@@ -239,16 +245,36 @@ function tone(f,d,type='square',v=.06,to,at=0){
  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);
  o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);
 }
-const sfx={glass:()=>{tone(2300,.12,'square',.05,3400);tone(1700,.2,'triangle',.07,900,.04)},crack:()=>{tone(700,.07,'square',.06,180);tone(300,.12,'sawtooth',.05,90,.06)},splash:()=>{tone(500,.3,'sine',.14,90);tone(900,.2,'triangle',.06,200,.08)},stone:()=>{tone(95,.22,'square',.09,45);tone(1500,.05,'square',.04)},throw:()=>tone(300,.16,'triangle',.12,900),hit:()=>{tone(190,.16,'square',.08,60);tone(900,.06,'triangle',.06)},
- ouch:()=>tone(240,.28,'sawtooth',.07,70),miss:()=>tone(110,.09,'triangle',.09,60),coin:()=>{tone(988,.08);tone(1319,.18,'square',.05,0,.08)},
+const sfx={glass:()=>{tone(2300,.12,'square',.05,3400);tone(1700,.2,'triangle',.07,900,.04)},crack:()=>{tone(700,.07,'square',.06,180);tone(300,.12,'sawtooth',.05,90,.06)},splash:()=>{tone(500,.3,'sine',.14,90);tone(900,.2,'triangle',.06,200,.08)},stone:()=>{tone(95,.22,'square',.09,45);tone(1500,.05,'square',.04)},throw:()=>noise(.2,.13,500,2600),hit:()=>{noise(.16,.3,1500,350);tone(170,.13,'triangle',.16,60)},
+ ouch:()=>{noise(.18,.24,1100,300);tone(240,.22,'triangle',.12,80)},miss:()=>noise(.12,.12,700,260),coin:()=>{tone(988,.08);tone(1319,.18,'square',.05,0,.08)},
  use:()=>{tone(520,.1,'triangle',.12);tone(780,.16,'triangle',.12,0,.09)},no:()=>tone(150,.12),
  super:()=>{for(let i=0;i<8;i++)tone(200+i*110,.2,'sawtooth',.04,0,i*.05)},
  win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.25,'square',.06,0,i*.13)),lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.3,'triangle',.1,0,i*.18))};
 // «Jingle Bells», 1857 год: мелодия в общественном достоянии
 const E=659,F=698,Gn=784,C=523,D=587;
 const TUNE=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[Gn,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[Gn,2]];
-let ti=0,tt=0;
-function music(dt){if(mode==='fight'||!AC||AC.state!=='running'||!S.snd)return;tt-=dt;if(tt<=0){const[f,n]=TUNE[ti];tone(f,n*.2,'triangle',.05);tt+=n*.24;if(tt<0)tt=0;ti=(ti+1)%TUNE.length}}
+// шум - основа снежных звуков: хруст, шлепок, свист
+let NB=null;
+function noise(d,v,f0,f1,at=0,type='bandpass'){
+ if(!S.snd||!AC||AC.state!=='running')return;
+ if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+ const t=AC.currentTime+at,n=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain();n.buffer=NB;q.type=type;q.frequency.setValueAtTime(f0,t);q.frequency.exponentialRampToValueAtTime(f1,t+d);
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);n.connect(q);q.connect(g);g.connect(AC.destination);n.start(t,Math.random()*.5);n.stop(t+d);
+}
+/* Ноты ставятся чуть вперёд по часам звука, а не по кадрам: иначе ритм плавает.
+ В бою своя мелодия, с боссом она быстрее. */
+const ROOT=[110,87.3,98,82.4],BELL=[[0,7,12,7,10,7,3,7],[0,3,7,12,7,3,0,3],[2,5,10,5,12,10,5,2],[0,7,4,7,11,7,4,2]];
+let mt=0,mi=0,ti=0;
+function music(){
+ if(!AC||AC.state!=='running'||!S.snd||!S.mus||paused)return;
+ const now=AC.currentTime;if(mt<now-.3)mt=now+.05;
+ while(mt<now+.18){const at=Math.max(0,mt-now);
+  if(mode==='fight'){const i=mi%16,b=Math.floor(mi/16)%4,st=G&&G.boss?.118:.142;mi++;
+   if([0,3,6,8,11,14].includes(i))tone(ROOT[b]*(i===11?1.5:1),.2,'triangle',.075,0,at);
+   if(i%4===2)noise(.04,.018,7000,6000,at,'highpass');if(i===4||i===12)noise(.11,.035,1900,900,at);
+   if(i%2===0&&Math.floor(mi/64)%3!==2)tone(ROOT[b]*4*2**(BELL[b][i/2]/12),.22,'sine',.022,0,at);mt+=st}
+  else{const[f,n]=TUNE[ti];tone(f,n*.2,'triangle',.05,0,at);mt+=n*.24;ti=(ti+1)%TUNE.length}}
+}
 
 /* ---------- рисование ---------- */
 const cv=$('cv'),c=cv.getContext('2d');
@@ -396,6 +422,7 @@ function icon(c,id){
  if(id==='boot'){c.beginPath();c.moveTo(-9,-15);c.lineTo(4,-15);c.lineTo(5,2);c.quadraticCurveTo(16,4,15,13);c.lineTo(-10,13);c.closePath();fs(c,'#8b7565');rr(c,-11,-17,17,6,3);fs(c,'#d92b3f')}
  if(id==='ice'){poly(c,[[-13,-3],[-5,-14],[9,-12],[14,1],[5,14],[-9,11]],'#5cc3f2');c.beginPath();c.moveTo(-5,-14);c.lineTo(-1,0);c.lineTo(14,1);c.moveTo(-1,0);c.lineTo(-9,11);fs(c,0,1.8,'#e6f9ff')}
  if(id==='stone'){circ(c,0,0,15,'#fff');poly(c,[[-9,-3],[-5,-10],[4,-10],[10,-3],[8,6],[0,10],[-8,6]],'#7d8796',2);poly(c,[[-5,-8],[3,-8],[0,-2],[-6,-2]],'#aab4c2',0);c.beginPath();c.moveTo(0,-2);c.lineTo(3,3);c.lineTo(1,8);fs(c,0,1.5);circ(c,-9,7,3.6,'#fff',0);circ(c,9,8,3.2,'#fff',0);c.beginPath();c.arc(0,0,15,0,TAU);fs(c,0)}
+ if(id==='frost'){circ(c,0,0,14,'#2a78c9');c.beginPath();for(let i=0;i<3;i++){const a=i*Math.PI/3+.52,x=Math.cos(a)*9,y=Math.sin(a)*9;c.moveTo(-x,-y);c.lineTo(x,y)}fs(c,0,3,'#fff')}
  if(id==='big'){circ(c,-7,5,9,'#fff');circ(c,8,6,8,'#fff');circ(c,1,-5,11,'#fff')}
  if(id==='tea'){c.beginPath();c.arc(12,2,6,0,TAU);fs(c,0,3.5);rr(c,-13,-6,24,19,6);fs(c,'#d92b3f');ell(c,-1,-6,12,3.5,'#8a4b22');c.beginPath();c.moveTo(-5,-12);c.quadraticCurveTo(-9,-15,-5,-18);c.moveTo(3,-12);c.quadraticCurveTo(-1,-15,3,-18);fs(c,0,2.2,'#7fa6c9')}
  if(id==='orange'){circ(c,0,2,13,'#ff9320');c.beginPath();c.moveTo(0,-11);c.quadraticCurveTo(8,-20,13,-13);c.quadraticCurveTo(7,-8,0,-11);fs(c,'#3f8f55')}
@@ -415,6 +442,7 @@ function placeURL(i){const k=document.createElement('canvas');k.width=276;k.heig
  if(i===4){for(const x of[14,60]){rr(q,x,18,18,44,2);fs(q,'#8fd8f7');poly(q,[[x-3,18],[x+9,2],[x+21,18]],'#4b69bd')}rr(q,28,32,36,30,2);fs(q,'#bdebff');q.beginPath();q.moveTo(39,62);q.lineTo(39,50);q.arc(46,50,7,Math.PI,0);q.lineTo(53,62);q.closePath();fs(q,INK)}
  if(i===5){rr(q,18,26,56,36,3);fs(q,'#8d2036');rr(q,25,40,42,14,2);fs(q,'#ffe07d');for(let a=0;a<6;a++){rr(q,14+a*10.7,20,10.7,13,4);fs(q,a%2?'#fff':'#d92b3f',2)}rr(q,20,10,52,10,4);fs(q,'#fff')}
  if(i===6){rr(q,20,14,52,48,3);fs(q,'#a4714a');rr(q,25,20,42,38,2);fs(q,'#5b3a29');q.beginPath();q.moveTo(26,26);q.lineTo(66,26);fs(q,0,2.4,'#c9d6e2');for(const[a,k]of[[29,'#d92b3f'],[42,'#ffc933'],[54,'#2a78c9']]){rr(q,a,28,10,20,3);fs(q,k,2)}rr(q,16,10,60,7,3.5);fs(q,'#fff')}
+ if(i===7){q.beginPath();q.moveTo(12,62);q.quadraticCurveTo(12,14,46,14);q.quadraticCurveTo(80,14,80,62);q.closePath();fs(q,'#d6f1ff');q.beginPath();q.moveTo(15,46);q.lineTo(77,46);q.moveTo(22,30);q.lineTo(70,30);for(const[a,b]of[[30,46],[62,46],[46,30],[30,20],[62,20]]){q.moveTo(a,b);q.lineTo(a,b-(b>40?16:10))}fs(q,0,1.8,'#7fb6dc');q.beginPath();q.moveTo(33,63);q.lineTo(33,52);q.arc(46,52,13,Math.PI,0);q.lineTo(59,63);q.closePath();fs(q,INK);q.save();q.translate(46,54);q.scale(.55,.55);icon(q,'frost');q.restore()}
  return k.toDataURL()}
 function fir(c,x,y,s,col='#2f7d5b'){c.save();c.translate(x,y);c.scale(s,s);rr(c,-3,-9,6,10,1);fs(c,'#5b3a29');for(const[a,b,w]of[[-6,-26,18],[-19,-38,14],[-31,-49,10]]){poly(c,[[-w,a],[0,b],[w,a]],col);poly(c,[[-w*.35,b+(a-b)*.35],[0,b],[w*.35,b+(a-b)*.35]],'#fff',0)}c.restore()}
 
@@ -529,13 +557,13 @@ const HOT={
  cave:[{k:'icic',x:.3,w:80,y:104,need:2,act:'drop',fall:'icicle',big:1,hint:'Лёд тонкий, а сосульки острые'},{k:'icic',x:.75,w:80,y:104,need:2,act:'drop',fall:'icicle',big:1,hint:''}],
  fort:[{k:'tower',x:.25,w:56,y:44,need:4,act:'drop',fall:'block',hint:'Развалите башню!'}]};
 const setHots=()=>{G.hots=HOT[theme].map(h=>({...h,n:0,done:0,sh:0,a:0,px:h.x*FW,fx:h.x}));G.cracks=[];G.run=null;G.drops=[]};
-const envDm=()=>26+G.L*4.8;
+const envDm=()=>(26+G.L*4.8)*G.mod.env;
 const hotAt=x=>G.hots.find(h=>h.w&&!h.done&&Math.abs(h.px-x)<h.w/2+12);
 function hitHot(h,b){
- const y=h.w?HY-h.y:yAt(h.d)-34*sAt(h.d);h.n+=b.a.brk?2:1;h.sh=.35;burst(b.x,y,12,.8,h.k==='win'?'#bdeaff':0);ring(b.x,y,24,1);G.mana=Math.min(36,G.mana+2);vib(18);
+ const y=h.w?HY-h.y:yAt(h.d)-34*sAt(h.d);h.n+=b.a.brk?2:1;h.sh=.35;burst(b.x,y,12,.8,h.k==='win'?'#bdeaff':0);ring(b.x,y,24,1);G.mana=Math.min(36,G.mana+2*G.mod.mana);vib(18);
  if(h.k==='win')sfx.glass();else sfx.hit();
  if(h.n<h.need)return;
- h.done=1;h.n=h.need;G.gold+=5;text(h.px,y-14,'+5','#c98a00');G.shake=.2;vib([30,30,50]);
+ h.done=1;h.n=h.need;G.evs++;G.gold+=5;text(h.px,y-14,'+5','#c98a00');G.shake=.2;vib([30,30,50]);
  const near=G.foes.filter(f=>f.hp>0).sort((p,q)=>Math.abs(p.x-h.px)-Math.abs(q.x-h.px));
  if(h.act==='drop'){sfx.stone();const t=near.filter(f=>Math.abs(f.x-h.px)<95).slice(0,3),one=h.fall==='board',N=one?1:h.fall==='block'?6:8;
   for(let i=0;i<N;i++){const f=t[i%(t.length||1)],tx=f&&i<t.length;G.drops.push({k:h.fall,f:tx?f:null,x:h.px+rnd(-.5,.5)*(one?0:h.w),y:HY-h.y,gx:tx?f.x:h.px+rnd(-60,60),d:tx?f.d:rnd(.55,.98),t:-i*.05,r:rnd(0,6),all:one})}
@@ -548,7 +576,7 @@ function crackIce(b){
  let q=G.cracks.find(q=>!q.hole&&Math.abs(q.x-b.x)<40&&Math.abs(q.d-b.d)<.14);
  if(!q){if(G.cracks.some(q=>q.hole&&Math.abs(q.x-b.x)<60&&Math.abs(q.d-b.d)<.2))return;q={x:b.x,d:b.d,n:0,s:rnd(0,9),t:0};G.cracks.push(q)}
  q.n+=b.a.brk?2:1;sfx.crack();
- if(q.n>=4){q.hole=1;burst(q.x,yAt(q.d),30,1.4,'#8fdcf8');ring(q.x,yAt(q.d),70);G.shake=.25;vib([40,30,60]);G.gold+=5;text(q.x,yAt(q.d)-20,'+5','#c98a00');for(const f of G.foes)if(inHole(q,f.x,f.d,1.15))sink(f)}
+ if(q.n>=4){q.hole=1;G.evs++;burst(q.x,yAt(q.d),30,1.4,'#8fdcf8');ring(q.x,yAt(q.d),70);G.shake=.25;vib([40,30,60]);G.gold+=5;text(q.x,yAt(q.d)-20,'+5','#c98a00');for(const f of G.foes)if(inHole(q,f.x,f.d,1.15))sink(f)}
 }
 const inHole=(q,x,d,k=1)=>q.hole&&Math.abs(q.x-x)<46*sAt(q.d)*k&&Math.abs(q.d-d)<.13*k;
 function sink(f){
@@ -631,6 +659,60 @@ function drawDrop(p,t){
  if(p.k==='board'){c.rotate(k*.35);c.scale(1.25,1.25);BOARD(c)}c.restore();
 }
 
+/* ---------- характеры и приёмы ----------
+ fast бегает и часто кидает, fat медленный и крепкий, shield закрыт щитом, пока сам не замахнётся */
+const TYPES={fast:{hp:.65,sp:1.7,sz:.9,cd:.72,dm:.8,hint:'Шустрый: слабый, но кидает часто'},fat:{hp:1.7,sp:.6,sz:1.16,cd:1.15,dm:1.3,hint:'Здоровяк: медленный, но бьёт больно'},shield:{hp:1,sp:.85,sz:1,cd:1,dm:1,hint:'Щит: бейте, когда замахнётся, или камнем'}};
+function typed(f,ty){const k=TYPES[ty];if(!k)return f;f.ty=ty;f.hp*=k.hp;f.max=f.hp;f.sp*=k.sp;f.sz=k.sz;f.kcd=k.cd;f.kdm=k.dm;if(ty==='shield')f.shd=1;return f}
+const typeFor=(L,i)=>{const p=[null];if(L>=1)p.push('fast');if(L>=4)p.push('fat');if(L>=6)p.push('shield');if(L>=10)p.push('shield','fat');return i===0&&L<3?null:one(p)};
+const guarded=f=>f.shd>0&&f.wind<=0&&f.ice<=0&&f.stun<=0;
+/* У каждого босса свой приём. Он всегда объявлен заранее, и на него есть ответ */
+function bossAct(f,dt){
+ const g=G,q=f.cast;
+ if(q){q.t+=dt;f.vx=0;if(q.t>=q.T){f.cast=null;q.done()}return true}
+ f.spc-=dt;if(f.spc>0||f.wind>0||f.run)return false;
+ f.spc=rnd(6.5,9);
+ const cast=(k,T,s,done)=>{f.cast={k,T,t:0,done};f.bub={s,t:0,T:T+.2}},alive=g.foes.filter(x=>x.hp>0);
+ if(f.bi===0){if(alive.length>2||(f.calls||0)>=2)return false;f.calls=(f.calls||0)+1;cast('call',1.1,'Пацаны, сюда!',()=>{const x=Math.random()<.5?40:FW-40,n=foe(FOES[0][f.calls%3],(20+g.L*4.6)*.8,rnd(.5,.68),x,0,g.L);g.foes.push(n)})}
+ if(f.bi===1){tone(2100,.5,'square',.04,2300);cast('whistle',1,'Все разом! Пли!',()=>{for(const x of g.foes)if(x.hp>0&&x.ice<=0&&x.stun<=0){x.wind=.5;x.cast=null}})}
+ if(f.bi===2){if(f.hp>f.max*.8)return false;cast('heal',2.1,'Лепите меня!',()=>{const a=Math.min(f.max-f.hp,f.max*.14);f.hp+=a;text(f.x,yAt(f.d)-80,'+'+Math.round(a),'#23803f',22);sfx.use()})}
+ if(f.bi===3)cast('catch',2.4,'Кидай, поймаю!',()=>{});
+ if(f.bi===4)cast('stomp',1.15,'Р-р-ра!',()=>{g.shake=.5;sfx.stone();vib([60,40,80]);ring(f.x,yAt(f.d),90);
+  const gap=clamp(g.x+rnd(-90,90),46,FW-46);for(let x=20;x<FW;x+=38)if(Math.abs(x-gap)>42)g.balls.push({f,fx:x,fd:1,fs:1,x,t:0,T:1.55,dm:9+Math.min(g.L,15)*.8,cold:1});say('Ищите просвет!',1.3)});
+ return !!f.cast;
+}
+function drawShield(f,s,y){
+ const up=guarded(f),x=f.x+(up?-3:-24)*s,yy=y-(up?25:13)*s,k=f.shk>0?Math.sin(f.shk*70)*3:0;
+ c.save();c.translate(x+k,yy);c.scale(s*(up?1:.55),s);circ(c,0,0,19,'#d92b3f');circ(c,0,0,12.5,'#fff',2);circ(c,0,0,6,'#2a78c9',2);c.globalAlpha=.4;c.beginPath();c.arc(0,0,15.5,3.4,4.6);fs(c,0,3,'#fff');c.globalAlpha=1;c.restore();
+}
+
+/* ---------- «Бесконечная зима» ---------- */
+const PERKS=[
+ ['stone','Тяжёлая рука','Урон больше на 20%',g=>{g.dmg*=1.2}],
+ ['pie','Крепкое здоровье','+25 к запасу и лечение',g=>{g.maxHp+=25;g.hp=Math.min(g.maxHp,g.hp+50)}],
+ ['boot','Быстрые валенки','Бегаете быстрее на 18%',g=>{g.mod.sp*=1.18}],
+ ['orange','Витамины','Энергия копится в полтора раза быстрее',g=>{g.mod.mana*=1.5}],
+ ['big','С двух рук','Каждый бросок двойной',g=>{g.mod.dbl=1},g=>!g.mod.dbl],
+ ['tea','Горячее сердце','+6 здоровья за каждого выбитого',g=>{g.mod.leech+=6}],
+ ['ball','Пушистый снег','Попасть легче на 20%',g=>{g.mod.wide*=1.2}],
+ ['coat','Тёплая подкладка','Урон по вам меньше на 18%',g=>{g.mod.arm*=.82}],
+ ['frost','Сила природы','Сосульки и звери бьют на 40% сильнее',g=>{g.mod.env*=1.4}],
+ ['ice','Полная сумка','+1 каждого снаряда',()=>{for(const a of AMMO.slice(1))S.bag[a.id]++;save();drawAmmo()}]];
+const anyScene=not=>one(Object.keys(SCN).filter(k=>k!==not));
+const areaOf=k=>Math.max(0,AREA.findIndex(a=>a.sc.includes(k)));
+function perks(){
+ const p=PERKS.filter(x=>!x[4]||x[4](G)).sort(()=>Math.random()-.5).slice(0,3);paused=true;G.charge=-1;G.pull=false;inp.l=inp.r=0;inp.to=null;
+ dlg('<h2>Выберите усиление</h2><p>Пройдено волн: '+G.wave+'</p>',p.map(x=>[`<img alt="" src="${iconURL(x[0])}"><span>${x[1]}<small>${x[2]}</small></span>`,()=>{x[3](G);sfx.use();$('dlg').hidden=true;paused=false},'perk']));
+}
+const STAR=n=>'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s>';
+const bits=m=>(m&1)+(m>>1&1)+(m>>2&1);
+const starsOf=L=>bits((S.st[L]||0)|(L<S.done?1:0));
+function stage(i){
+ const a=AREA[i];
+ dlg(`<h2>${a.name}</h2><p>Звёзды дают за победу, за здоровье выше 60% и за помощь мира вокруг.</p>`,[0,1,2].map(n=>{const L=i*3+n;return L<=S.done?[`${n===2?a.boss:'Бой '+(n+1)} <em>${STAR(starsOf(L))}</em>`,()=>start(L),L===S.done?'row':'w row']:null}).concat([['Закрыть',()=>{$('dlg').hidden=true},'w']]));
+}
+function endless(){dlg(`<h2>Бесконечная зима</h2><p>Волна за волной, места меняются наугад, каждая пятая волна с боссом. После каждой второй выбираете усиление.</p><p class="num" style="font-size:22px">Рекорд: ${S.best} ${plural(S.best,'волна','волны','волн')}</p>`,[['Начать',()=>start(0,1)],['Закрыть',()=>{$('dlg').hidden=true},'w']])}
+const plural=(n,a,b,d)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:d;
+
 /* ---------- бой ---------- */
 let mode='title',G=null,paused=false,theme='yard';
 const yAt=d=>lerp(GY,HY+22,d), sAt=d=>lerp(1.12,.7,d);
@@ -639,38 +721,45 @@ const PMIN=.28,PMAX=1.34,PWALL=1.07;
 const aimY=(p,x)=>{if(p<=PWALL)return yAt(p);const h=G&&hotAt(x);return h?HY-h.y:HY-6-(p-PWALL)/(PMAX-PWALL)*52};
 const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const one=a=>a[Math.floor(Math.random()*a.length)];
-function start(L){
- const th=Math.floor(L/3);
- G={L,t:0,th,sc:wavesOf(L),wave:0,maxHp:100+S.up.coat*25,mana:0,x:FW/2,vx:0,walk:0,charge:-1,dir:1,toss:0,hurt:0,snow:0,slow:0,wp:0,foes:[],balls:[],parts:[],rings:[],txt:[],prints:[],covers:[],gold:0,combo:0,shake:0,stop:0,slomo:0,sup:null,gift:null,giftT:rnd(7,12),over:0,hits:0,dmg:10+S.up.arm*3,trans:null,look:heroLook(),hots:[],cracks:[],drops:[],run:null,pull:false};
+function start(L,inf=0){
+ const th=Math.floor(L/3),s0=inf?anyScene():0;
+ G={L,t:0,th,sc:inf?[s0]:wavesOf(L),inf,evs:0,mod:{sp:1,mana:1,dbl:0,leech:0,wide:1,arm:1,env:1},wave:0,maxHp:100+S.up.coat*25,mana:0,x:FW/2,vx:0,walk:0,charge:-1,dir:1,toss:0,hurt:0,snow:0,slow:0,wp:0,foes:[],balls:[],parts:[],rings:[],txt:[],prints:[],covers:[],gold:0,combo:0,shake:0,stop:0,slomo:0,sup:null,gift:null,giftT:rnd(7,12),over:0,hits:0,dmg:10+S.up.arm*3,trans:null,look:heroLook(),hots:[],cracks:[],drops:[],run:null,pull:false};
  G.hp=G.maxHp;theme=G.sc[0];
  mode='fight';paused=false;show('fight');drawAmmo();layout();setHots();wave();drawUse();hud();
- if(L===0)say(S.one?'Ведите пальцем, чтобы ходить. Потяните вниз и отпустите: будет бросок.':'Держите «Бросок»: чем дольше, тем дальше летит. Кружок показывает место падения.',9);
+ if(L===0&&!inf)say(S.one?'Ведите пальцем, чтобы ходить. Потяните вниз и отпустите: будет бросок.':'Держите «Бросок»: чем дольше, тем дальше летит. Кружок показывает место падения.',9);
 }
 function wave(){
- const g=G,L=g.L,last=g.wave===g.sc.length-1,boss=L%3===2&&last,hp=20+L*4.6;
- const n=boss?1+(L>7):L===0&&!g.wave?1:2+(L%3===1&&last&&L>3)+(L>11&&!last);
+ const g=G,w=g.wave;if(g.inf){g.L=w;g.th=areaOf(theme);g.sc.push(anyScene(theme))}
+ const L=g.L,last=w===g.sc.length-1,boss=g.inf?w%5===4:L%3===2&&last,bi=g.inf?Math.floor(w/5)%5:g.th,hp=20+L*4.6;
+ const n=g.inf?(boss?1+(w>9):2+(w>4)+(w>11)):boss?1+(L>7):L===0&&!w?1:2+(L%3===1&&last&&L>3)+(L>11&&!last);
  g.foes=[];g.covers=[];
- for(let i=0;i<n;i++)g.foes.push(foe(FOES[g.th][(i+g.wave+L)%3],hp,.46+((i*.27+g.wave*.13+.08)%.5),lerp(50,FW-50,(i+.5)/n),0,L));
- if(boss)g.foes.push(foe(BOSS[g.th],72+L*17,.84,FW/2,1,L));
+ for(let i=0;i<n;i++)g.foes.push(typed(foe(FOES[g.th][(i+g.wave+L)%3],hp,.46+((i*.27+g.wave*.13+.08)%.5),lerp(50,FW-50,(i+.5)/n),0,L),typeFor(L,i)));
+ if(boss){const f=foe(BOSS[bi],72+L*17,.84,FW/2,1,L);f.bi=bi;f.spc=4;g.foes.push(f)}
+ g.boss=boss;
+ // в бесконечном режиме соперники обгоняют усиления, иначе забег не кончится
+ if(g.inf)for(const f of g.foes){const k=1+w*.05+w*w*.002;f.hp*=k;f.max=f.hp;f.kdm*=k}
  if(L>0){const k=FW>430?3:2,o=rnd(0,1);for(let i=0;i<k;i++)if(i<k-1||L>4)g.covers.push({x:lerp(48,FW-48,(i+.25+o*.5)/k),d:i%2?.62:.42,hp:2,k:SCN[theme].cov,sh:0})}
- put('w',g.wave+'/'+g.sc.length,()=>{$('wv').innerHTML=g.sc.map((_,i)=>`<u class="${i<g.wave?'d':i===g.wave?'c':''}"></u>`).join('')});
- if(L||g.wave)say(boss?AREA[g.th].boss+' вызывает на бой!':SCN[theme].n+(HOT[theme][0].hint?'. '+HOT[theme][0].hint:''),boss?2.2:3.4);
+ put('w',g.inf+'/'+g.wave+'/'+g.sc.length,()=>{$('wv').innerHTML=g.inf?`<b>Волна ${g.wave+1}</b>`:g.sc.map((_,i)=>`<u class="${i<g.wave?'d':i===g.wave?'c':''}"></u>`).join('')});
+ if(L||g.wave)say(boss?AREA[bi].boss+' вызывает на бой!':SCN[theme].n+(HOT[theme][0].hint?'. '+HOT[theme][0].hint:''),boss?2.2:3.4);
+ // новый характер объясняется один раз
+ const nw=g.foes.find(f=>f.ty&&!S.seen[f.ty]);if(nw&&!boss){S.seen={...S.seen,[nw.ty]:1};save();say(TYPES[nw.ty].hint,3.6)}
 }
-const foe=(o,hp,d,x,boss,L)=>({o,hp,max:hp,d,x:x<FW/2?-24-rnd(0,30):FW+24+rnd(0,30),tx:x,run:9,boss,walk:rnd(0,6),wait:rnd(.3,1),cd:rnd(1.9,3.6),wind:0,toss:0,joy:0,snow:0,stun:0,ice:0,flash:0,down:0,sd:rnd(0,9),hd:1,sp:(boss?62:52)+L*2.6,sz:boss?(o.fn?1.4:1.38):1,L});
+const foe=(o,hp,d,x,boss,L0)=>{const L=Math.min(L0,15);return{o,hp,max:hp,d,x:x<FW/2?-24-rnd(0,30):FW+24+rnd(0,30),tx:x,run:9,boss,walk:rnd(0,6),wait:rnd(.3,1),cd:rnd(1.9,3.6),kcd:1,kdm:1,wind:0,toss:0,joy:0,snow:0,stun:0,ice:0,flash:0,down:0,sd:rnd(0,9),hd:1,sp:(boss?62:52)+L*2.6,sz:boss?(o.fn?1.4:1.38):1,L}};
 const bub=(f,s,p=1)=>{if(Math.random()<p&&!(f.bub&&f.bub.t<.6))f.bub={s,t:0}};
 function throwBall(){
  if(G.charge<0)return;const p=lerp(PMIN,PMAX,G.charge);G.charge=-1;G.toss=1;
  const a=AMMO[G.wp];
  if(G.wp){S.bag[a.id]--;save()}
- G.balls.push({me:1,x:G.x+8,d:p,ty:aimY(p,G.x+8),t:0,T:.42+p*.26,a});G.pull=false;sfx.throw();vib(12);
+ for(const o of G.mod.dbl?[-15,15]:[0])G.balls.push({me:1,x:G.x+8+o,d:p,ty:aimY(p,G.x+8+o),t:0,T:.42+p*.26,a});G.pull=false;sfx.throw();vib(12);
  for(let i=0;i<5;i++)G.parts.push({x:G.x+14+rnd(-5,5),y:GY-64+rnd(-5,5),vx:rnd(-30,30),vy:rnd(-60,0),r:rnd(1,2.4),t:0,T:.35});
  if(G.wp&&!S.bag[a.id])G.wp=0;drawAmmo();
 }
 function hurtFoe(f,a,dm,dir){
  if(f.hp<=0)return;dm=Math.round(dm);f.hp-=dm;f.flash=.32;f.snow=1.4;f.hd=dir||1;f.wind=0;f.cd=Math.max(f.cd,.7);f.bub=null;
+ if(f.cast&&(f.cast.k==='heal'||f.hp<=0||a&&(a.stun||a.freeze))){if(f.cast.k==='heal'&&f.hp>0)text(f.x,yAt(f.d)-100,'Сорвано!','#2a78c9');f.cast=null}
  if(a){if(a.stun){f.stun=f.boss?a.stun/2:a.stun}if(a.freeze){f.ice=f.boss?a.freeze/2:a.freeze}}
  text(f.x,yAt(f.d)-70*sAt(f.d)*f.sz,'−'+dm,'#d92b3f',a&&a.id==='stone'?26:19);
- if(f.hp<=0){f.stun=f.ice=0;const g=f.boss?20:4;G.gold+=g;text(f.x,yAt(f.d)-30,'+'+g,'#c98a00');if(G.foes.every(q=>q.hp<=0)&&!calm)G.slomo=.7}
+ if(f.hp<=0){f.stun=f.ice=0;if(G.mod.leech)G.hp=Math.min(G.maxHp,G.hp+G.mod.leech);const g=f.boss?20:4;G.gold+=g;text(f.x,yAt(f.d)-30,'+'+g,'#c98a00');if(G.foes.every(q=>q.hp<=0)&&!calm)G.slomo=.7}
  else bub(f,one(['Ай!','Ой!','Эй!','За шиворот!']),.45);
 }
 const text=(x,y,s,col,z=18)=>G.txt.push({x,y,s,col,t:0,z});
@@ -681,7 +770,7 @@ function land(b){
  const y=b.me?aimY(b.d,b.x):yAt(0);
  if(b.me&&b.d>PWALL){const h=hotAt(b.x);if(h)hitHot(h,b);else{G.combo=0;burst(b.x,y,8,.6);ring(b.x,y,14,1);sfx.miss()}return}
  if(b.me){
-  const near=(f,x,z)=>f.hp>0&&Math.abs(f.x-b.x)<x*sAt(f.d)*f.sz&&Math.abs(f.d-b.d)<z;
+  const near=(f,x,z)=>f.hp>0&&Math.abs(f.x-b.x)<x*sAt(f.d)*f.sz*G.mod.wide&&Math.abs(f.d-b.d)<z*G.mod.wide;
   let hit=null,best=9;for(const f of G.foes)if(near(f,25,f.boss?.15:.115)){const q=Math.abs(f.d-b.d);if(q<best){best=q;hit=f}}
   // укрытие прикрывает того, кто стоит сразу за ним
   const v=G.covers.find(v=>v.hp>0&&Math.abs(v.x-b.x)<27*sAt(v.d)&&(hit?hit.d>v.d&&hit.d-v.d<.19:Math.abs(v.d-b.d)<.1));
@@ -689,14 +778,18 @@ function land(b){
   if(!hit&&G.gift&&Math.abs(G.gift.x-b.x)<26&&Math.abs(G.gift.d-b.d)<.12){const g=15+G.L;G.gold+=g;text(G.gift.x,yAt(G.gift.d)-30,'+'+g,'#c98a00',24);burst(G.gift.x,yAt(G.gift.d)-10,20,1.1,'#ffc933');G.gift=null;sfx.coin();return}
   if(SCN[theme].crk)crackIce(b);
   if(!hit){const h=G.hots.find(h=>h.k==='tree'&&!h.done&&Math.abs(h.px-b.x)<30&&Math.abs(h.d-b.d)<.14);if(h){hitHot(h,b);return}}
+  if(hit&&!b.a.brk){
+   if(hit.cast&&hit.cast.k==='catch'){sfx.use();text(hit.x,yAt(hit.d)-84,'Поймал!','#d92b3f');G.balls.push({f:hit,fx:hit.x,fd:hit.d,fs:hit.sz,x:G.x,t:0,T:.95,dm:9+Math.min(G.L,15)*.8,big:1});hit.toss=1;G.combo=0;return}
+   if(guarded(hit)){hit.shk=.3;tone(620,.16,'triangle',.12,410);burst(b.x,yAt(hit.d)-26*sAt(hit.d),9,.8);bub(hit,one(['Дзынь!','Не пробьёшь!']),.7);G.combo=0;return}}
+  if(hit&&hit.shd>0&&b.a.brk&&!b.a.splash){hit.shd=0;sfx.crack();burst(hit.x,yAt(hit.d)-26,12,1,'#d92b3f')}
   const dm=G.dmg*b.a.mul;let any=!!hit;
   if(b.a.splash){for(const f of G.foes)if(f===hit||near(f,75,.34)){any=true;hurtFoe(f,b.a,f===hit?dm:dm*.75,Math.sign(f.x-b.x)||1)}burst(b.x,y-8,34,1.6);ring(b.x,y,80);G.shake=.25}
   else if(hit)hurtFoe(hit,b.a,dm,Math.sign(hit.x-b.x)||1);
-  if(any){const st=b.a.id==='stone',hy=hit?yAt(hit.d)-36*sAt(hit.d)*hit.sz:y;G.hits++;G.combo++;G.mana=Math.min(36,G.mana+3);sfx.hit();if(st){sfx.stone();G.shake=.22}if(!calm)G.stop=st||b.a.splash?.09:.05;vib(st?45:20);burst(b.x,hy,18,1.1,st?'#7d8796':b.a.id==='ice'?'#8fdcf8':0);ring(b.x,hy,st?34:24,1);
+  if(any){const st=b.a.id==='stone',hy=hit?yAt(hit.d)-36*sAt(hit.d)*hit.sz:y;G.hits++;G.combo++;G.mana=Math.min(36,G.mana+3*G.mod.mana);sfx.hit();if(st){sfx.stone();G.shake=.22}if(!calm)G.stop=st||b.a.splash?.09:.05;vib(st?45:20);burst(b.x,hy,18,1.1,st?'#7d8796':b.a.id==='ice'?'#8fdcf8':0);ring(b.x,hy,st?34:24,1);
    if(G.combo>=3){G.gold+=2;text(G.x,GY-84,'Серия '+G.combo+', +2','#c98a00')}if(G.L===0&&G.hits===1)say('Есть! Теперь уклоняйтесь от красных меток.',3)}
   else{G.combo=0;burst(b.x,y,9,.7);ring(b.x,y,18);sfx.miss();const f=G.foes.find(f=>f.hp>0&&!f.ice&&!f.stun);if(f)bub(f,one(['Мимо!','Мазила!','Хе-хе!']),.35)}
  }else{
-  if(Math.abs(b.x-G.x)<(b.big?27:20)&&G.hurt<=0&&!G.over){const d=Math.round(b.dm);G.hp-=d;G.hurt=.75;G.snow=1.4;G.hd=Math.sign(G.x-b.x)||1;G.combo=0;if(b.cold)G.slow=2;G.shake=.2;if(!calm)G.stop=.05;text(G.x,GY-78,'−'+d,'#d92b3f');sfx.ouch();vib([50,30,40]);burst(b.x,GY-34,16,1);ring(b.x,GY-34,26,1);if(b.f&&b.f.hp>0){b.f.joy=1;bub(b.f,one(['Попал!','Ха-ха!','Получи!']),.6)}}
+  if(Math.abs(b.x-G.x)<(b.big?27:20)&&G.hurt<=0&&!G.over){const d=Math.round(b.dm*G.mod.arm);G.hp-=d;G.hurt=.75;G.snow=1.4;G.hd=Math.sign(G.x-b.x)||1;G.combo=0;if(b.cold)G.slow=2;G.shake=.2;if(!calm)G.stop=.05;text(G.x,GY-78,'−'+d,'#d92b3f');sfx.ouch();vib([50,30,40]);burst(b.x,GY-34,16,1);ring(b.x,GY-34,26,1);if(b.f&&b.f.hp>0){b.f.joy=1;bub(b.f,one(['Попал!','Ха-ха!','Получи!']),.6)}}
   else{burst(b.x,GY-4,10,.8);ring(b.x,GY,b.big?28:20);sfx.miss()}
  }
 }
@@ -720,7 +813,7 @@ function step(dt){
  if(g.trans)stepTrans(dt);
  else if(!g.over){
   let v=inp.r-inp.l;if(!v&&inp.to!==null){const e=inp.to-g.x;v=Math.abs(e)<3?0:clamp(e/14,-1,1)}
-  const sp=(g.slow>0?95:205)*(g.charge>=0?.75:1),grip=SCN[theme].ice?6:20;
+  const sp=(g.slow>0?95:205)*g.mod.sp*(g.charge>=0?.75:1),grip=SCN[theme].ice?6:20;
   g.vx+=(v*sp-g.vx)*Math.min(1,dt*grip);if(!v&&Math.abs(g.vx)<4)g.vx=0;
   g.x=clamp(g.x+g.vx*dt,18,FW-18);if(v){if(stepped(g,dt*13))print(g.x,0,1)}else g.walk=0;
   if(g.charge>=0&&!g.pull){g.charge+=g.dir*dt*.85;if(g.charge>1){g.charge=1;g.dir=-1}if(g.charge<0){g.charge=0;g.dir=1}}
@@ -728,19 +821,20 @@ function step(dt){
  stepWorld(dt);
  if(g.sup){g.sup.t+=dt;if(!calm)g.shake=.1;if(g.sup.t>.75&&!g.sup.done){g.sup.done=1;const k=g.sup.k;for(const f of g.foes)hurtFoe(f,k===2?{freeze:3}:null,g.sup.env?envDm()*1.1:[0,1.4,1.8,3.6][k]*g.dmg);sfx.hit()}if(g.sup.t>1.4)g.sup=null}
  g.foes.forEach((f,fi)=>{
-  f.flash-=dt;f.snow-=dt;f.joy=Math.max(0,f.joy-dt);f.toss=Math.max(0,f.toss-dt*2.6);if(f.bub&&(f.bub.t+=dt)>1.1)f.bub=null;f.vx=0;
+  f.flash-=dt;f.snow-=dt;f.joy=Math.max(0,f.joy-dt);f.toss=Math.max(0,f.toss-dt*2.6);f.shk-=dt;if(f.bub&&(f.bub.t+=dt)>(f.bub.T||1.1))f.bub=null;f.vx=0;
   if(f.hp<=0){f.down=Math.min(1,f.down+dt*2.6);f.gone=(f.gone||0)+dt;return}
   if(f.ice>0){f.ice-=dt;return}if(f.stun>0){f.stun-=dt;return}
   if(g.over||g.sup)return;
+  if(f.boss&&bossAct(f,dt))return;
   if(f.wind>0){f.wind-=dt;if(f.wind<=0){
     const L=f.L,shots=f.boss&&L>4&&Math.random()<.45?3:1;f.toss=1;
     for(let i=0;i<shots;i++){const lead=Math.random()<.25+L*.03?(inp.r-inp.l)*60:0;
-     g.balls.push({f,fx:f.x+10*f.sz,fd:f.d,fs:f.sz,x:clamp(g.x+lead+rnd(-16,16)+(i-(shots-1)/2)*62,14,FW-14),t:0,T:Math.max(.8,1.3-L*.032),dm:(f.boss?10:7)+L*1.05,big:f.boss,cold:L>8&&Math.random()<.35})}
-    sfx.throw();f.cd=rnd(1.4,2.7)*(1-L*.032)*(f.boss?.8:1)+(g.foes.length>3?.4:0)}return}
+     g.balls.push({f,fx:f.x+10*f.sz,fd:f.d,fs:f.sz,x:clamp(g.x+lead+rnd(-16,16)+(i-(shots-1)/2)*62,14,FW-14),t:0,T:Math.max(.8,1.3-L*.032),dm:((f.boss?10:7)+L*1.05)*f.kdm,big:f.boss||f.ty==='fat',cold:L>8&&Math.random()<.35})}
+    sfx.throw();f.cd=rnd(1.4,2.7)*(1-L*.032)*(f.boss?.8:f.kcd)+(g.foes.length>3?.4:0)}return}
   f.cd-=dt;if(f.cd<=0){f.wind=.5;bub(f,one(['Лови!','На!','Держи!']),.12);return}
   if(f.cd<.75&&f.cd>.35&&!f.run)return; // присел и лепит снежок
   // чем дальше по карте, тем чаще соперник отбегает от летящего снежка
-  for(const b of g.balls)if(b.me&&!b['s'+fi]&&b.t>.25&&Math.abs(b.x-f.x)<30&&Math.abs(b.d-f.d)<.2){b['s'+fi]=1;if(Math.random()<.04+g.L*.026){f.wait=0;f.run=.5;f.tx=clamp(f.x+(f.x>b.x?70:-70),28,FW-28)}}
+  for(const b of g.balls)if(b.me&&!b['s'+fi]&&b.t>.25&&Math.abs(b.x-f.x)<30&&Math.abs(b.d-f.d)<.2){b['s'+fi]=1;if(Math.random()<(.04+Math.min(g.L,15)*.026)*(f.ty==='fat'?.4:f.ty==='fast'?1.4:1)){f.wait=0;f.run=.5;f.tx=clamp(f.x+(f.x>b.x?70:-70),28,FW-28)}}
   f.run=Math.max(0,(f.run||0)-dt);
   if(f.wait>0){f.wait-=dt;return}
   const e=f.tx-f.x;if(Math.abs(e)<3){f.wait=rnd(.5,1.4);f.run=0;const v=g.covers.filter(v=>v.hp>0&&v.d<f.d&&f.d-v.d<.19);f.tx=v.length&&Math.random()<.45?clamp(one(v).x+rnd(-6,6),28,FW-28):rnd(28,FW-28)}
@@ -768,14 +862,17 @@ function stepTrans(dt){
  if(q.t<0){g.walk=0;g.vx=0;return}
  if(!q.from){q.from=bgC||1;q.key=theme;q.fc=g.covers;q.fh=g.hots;q.fk=g.cracks;q.ff=g.foes;q.x0=g.x;theme=g.sc[g.wave+1];if(bgC)bgC=makeBg(theme);setHots();g.foes=[];g.covers=[];g.prints=[];g.gift=null;say(['Вперёд!','Догоняй!','За ними!'][g.wave%3],1.2)}
  g.walk+=dt*15;g.vx=205;g.x=lerp(q.x0,FW/2,eio(clamp(q.t/TT,0,1)));
- if(q.t>=TT){g.trans=null;g.vx=0;g.walk=0;g.wave++;wave()}
+ if(q.t>=TT){g.trans=null;g.vx=0;g.walk=0;g.wave++;wave();if(g.inf&&g.wave%2===0)perks()}
 }
 function finish(){
- const w=G.over>0,L=G.L,first=L>=S.done;
- const prize=w?Math.round((first?30+L*6:12+L*2)+G.hp/G.maxHp*15):8,sum=prize+G.gold;S.gold+=sum;if(w&&first)S.done=L+1;save();
- const end=w&&L===14,nx=w&&L<14&&L+1<=S.done;
- dlg(`<h2>${end?'Вы король снежков':w?'Победа':'Засыпали снегом'}</h2><p>${end?'Йети сдался, вся округа ваша. Любой бой можно переиграть.':w?'Поле за вами.':'Загляните в лавку за снарядами и чаем, потом возвращайтесь.'}</p><p class="num" style="font-size:26px">+${sum} монет</p>`,
- [w&&nx?['Дальше',()=>start(L+1)]:!w?['Ещё раз',()=>start(L)]:null,['Лавка',()=>openShop(),1],['Карта',()=>openMap(),1]]);
+ const g=G,w=g.over>0,L=g.L;
+ if(g.inf){const n=g.wave,rec=n>S.best,sum=g.gold+n*8;S.best=Math.max(S.best,n);S.gold+=sum;save();
+  dlg(`<h2>${rec?'Новый рекорд':'Занесло снегом'}</h2><p>Пройдено: ${n} ${plural(n,'волна','волны','волн')}. ${rec?'Так далеко вы ещё не заходили.':'Рекорд: '+S.best+'.'}</p><p class="num" style="font-size:26px">+${sum} монет</p>`,[['Ещё раз',()=>start(0,1)],['Лавка',openShop,'w'],['Карта',openMap,'w']]);return}
+ const first=L>=S.done,old=(S.st[L]||0)|(L<S.done?1:0),now=w?1|(g.hp>=g.maxHp*.6?2:0)|(g.evs>0?4:0):0,add=bits(old|now)-bits(old);
+ const prize=w?Math.round((first?30+L*6:12+L*2)+g.hp/g.maxHp*15)+add*10:8,sum=prize+g.gold;S.gold+=sum;if(w){S.st[L]=old|now;if(first)S.done=L+1}save();
+ const end=w&&L===14&&first,nx=w&&L<14;
+ dlg(`<h2>${end?'Вы король снежков':w?'Победа':'Засыпали снегом'}</h2>`+(w?`<div class="stars">${[[1,'Победа'],[2,'Здоровье выше 60%'],[4,'Помог мир вокруг']].map(([b,t])=>`<div class="${now&b?'y':''}"><b>★</b>${t}</div>`).join('')}</div>`:'<p>Загляните в лавку за снарядами и чаем, потом возвращайтесь.</p>')+(end?'<p>Йети сдался, вся округа ваша. Теперь попробуйте «Бесконечную зиму».</p>':'')+`<p class="num" style="font-size:26px">+${sum} монет</p>`,
+ [nx?['Дальше',()=>start(L+1)]:!w?['Ещё раз',()=>start(L)]:null,['Лавка',()=>openShop(),'w half'],['Карта',()=>openMap(),'w half']]);
 }
 
 /* ---------- кадр ---------- */
@@ -803,10 +900,13 @@ function drawFoe(f,now){
  if(f.sunk){const y=yAt(f.d),s=sAt(f.d);c.save();c.globalAlpha=f.gone>1.1?1-(f.gone-1.1)*2:1;c.beginPath();c.rect(f.x-60,y-120,120,120);c.clip();kid(c,f.x+Math.sin(now*50)*1.2,y+30*s,s,f.o,{t:now,sd:f.sd,fear:1,win:0,noShadow:1});c.restore();c.beginPath();c.ellipse(f.x,y,(18+f.gone*14)*s,(6+f.gone*5)*s,0,0,TAU);fs(c,0,2.4,'#d6f4ff');return}
  const y=yAt(f.d),s=sAt(f.d)*f.sz;c.globalAlpha=f.gone>1.1?1-(f.gone-1.1)*2:1;
  const sc=f.cd<.75&&f.cd>.35&&!f.wind&&!f.run,scare=f.run>0&&f.run<5;
- body(c,f.x,y,s,f.o,{t:now,sd:f.sd,walk:f.vx?f.walk:0,lean:f.vx?clamp(f.vx/110,-1.4,1.4):0,look:clamp((g.x-f.x)/90,-1,1),wind:f.wind>0?clamp((.5-f.wind)/.3,.01,1):0,toss:f.toss,crouch:sc?1:0,hold:f.wind>0||(f.cd<.35&&f.toss<=0),dizzy:f.stun>0,hit:Math.max(0,f.flash)/.32,hd:f.hd,snow:Math.max(0,f.snow),ice:f.ice>0,down:f.down,joy:f.joy>0,win:g.over<0&&f.hp>0,fear:scare});c.globalAlpha=1;
+ const ca=f.cast&&f.cast.k,ct=f.cast?f.cast.t/f.cast.T:0,hop=ca==='stomp'&&ct>.55&&!calm?Math.sin((ct-.55)/.45*Math.PI)*46*s:0;
+ if(ca){c.globalAlpha=.25+.5*ct;c.beginPath();c.ellipse(f.x,y,(26+18*ct)*s,(9+6*ct)*s,0,0,TAU);fs(c,0,3.4,ca==='heal'?'#23803f':'#d92b3f');c.globalAlpha=1}
+ c.save();if(f.ty==='fat'){c.translate(f.x,0);c.scale(1.26,1);c.translate(-f.x,0)}
+ body(c,f.x,y-hop,s,f.o,{t:now,sd:f.sd,walk:f.vx?f.walk:0,lean:f.vx?clamp(f.vx/110,-1.4,1.4):0,look:clamp((g.x-f.x)/90,-1,1),wind:f.wind>0?clamp((.5-f.wind)/.3,.01,1):0,toss:f.toss,crouch:ca==='heal'||ca==='stomp'&&ct<.55?1:sc&&!ca?1:0,hold:f.wind>0||(f.cd<.35&&f.toss<=0),dizzy:f.stun>0,hit:Math.max(0,f.flash)/.32,hd:f.hd,snow:Math.max(0,f.snow),ice:f.ice>0,down:f.down,joy:f.joy>0,win:g.over<0&&f.hp>0||ca==='call'||ca==='whistle'||ca==='catch'||hop>0,fear:scare});c.restore();if(f.shd>0&&f.hp>0)drawShield(f,s,y);c.globalAlpha=1;
  if(f.stun>0&&f.hp>0)for(let i=0;i<3;i++){const a=now*5+i*TAU/3;poly(c,starP(f.x+Math.cos(a)*17*s,y-78*s+Math.sin(a)*4,5,2.2),'#ffc933',1.4)}
  if(f.hp>0){const w=f.boss?64:34,yy=y-(f.o.fn===snowman?92:84)*s;rr(c,f.x-w/2-2,yy,w+4,8,4);fs(c,INK,0);rr(c,f.x-w/2,yy+2,Math.max(3,w*f.hp/f.max),4,2);fs(c,f.boss?'#ffc933':'#ff5a6b',0);
-  if(f.bub){const b=f.bub,k=Math.min(1,b.t*9),al=Math.min(1,(1.1-b.t)*5);c.font='700 12px Rubik,sans-serif';const bw=c.measureText(b.s).width+14,bx=clamp(f.x,bw/2+4,FW-bw/2-4);c.save();c.globalAlpha=al;c.translate(bx,yy-5);c.scale(k,k);rr(c,-bw/2,-21,bw,19,8);fs(c,'#fff',2);poly(c,[[-4,-3],[4,-3],[0,3]],'#fff',0);c.fillStyle=INK;c.textAlign='center';c.fillText(b.s,0,-7.5);c.restore()}}
+  if(f.bub){const b=f.bub,k=Math.min(1,b.t*9),al=clamp(((b.T||1.1)-b.t)*5,0,1);c.font='700 12px Rubik,sans-serif';const bw=c.measureText(b.s).width+14,bx=clamp(f.x,bw/2+4,FW-bw/2-4);c.save();c.globalAlpha=al;c.translate(bx,yy-5);c.scale(k,k);rr(c,-bw/2,-21,bw,19,8);fs(c,'#fff',2);poly(c,[[-4,-3],[4,-3],[0,3]],'#fff',0);c.fillStyle=INK;c.textAlign='center';c.fillText(b.s,0,-7.5);c.restore()}}
 }
 function drawGift(g){const y=yAt(g.d),s=sAt(g.d);c.save();c.translate(g.x,y-Math.abs(Math.sin(g.x*.14))*1.5);c.scale(s,s);c.beginPath();c.moveTo(-20,0);c.lineTo(18,0);c.quadraticCurveTo(25,-1,23,-8);fs(c,0,3,'#5b3a29');rr(c,-13,-25,26,22,2);fs(c,'#d92b3f');c.fillStyle='#ffc933';c.fillRect(-3,-24,6,20);circ(c,-5,-28,4.5,'#ffc933',2);circ(c,5,-28,4.5,'#ffc933',2);c.restore()}
 function layer(list,now){list.sort((a,b)=>b.d-a.d).forEach(o=>o.rk?drawRun(o,now):o.k==='tree'?drawTree(o,now):o.k?(o.hp>0&&COVER[o.k](c,o.x+(o.sh>0?Math.sin(o.sh*60)*3:0),yAt(o.d),sAt(o.d)*1.05,o.hp)):o.o?drawFoe(o,now):drawGift(o))}
@@ -859,7 +959,7 @@ function frame(ms){
  if(mode==='fight'&&!paused&&$('dlg').hidden){
   let k=1;if(G.stop>0){G.stop-=dt;k=.06}else if(G.slomo>0){G.slomo-=dt;k=.35}
   step(dt*k);hud();if(sayT>0&&(sayT-=dt)<=0)$('say').innerHTML=''}
- music(dt);
+ music();
  if(!$('wear').hidden)drawWear(ms/1000);
  else if($('map').hidden&&$('shop').hidden)draw(ms/1000);
  requestAnimationFrame(frame);
@@ -880,11 +980,11 @@ function pick(i){if(!G||(i&&!S.bag[AMMO[i].id])){sfx.no();return}G.wp=i;drawAmmo
 function show(id){for(const k of['fight','title','map','shop','wear','dlg'])$(k).hidden=k!==id;inp.l=inp.r=0;inp.to=null;for(const k of['ml','mr','th'])$(k).classList.remove('dn')}
 function openTitle(){mode='title';G=null;theme='yard';show('title');layout()}
 function openMap(){
- mode='map';G=null;show('map');gold(S.gold);sndIcon();
+ mode='map';G=null;paused=false;show('map');gold(S.gold);sndIcon();
  const pts=AREA.map(a=>[a.x,a.y]);
  $('road').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M${pts.map((p,i)=>i?`C${pts[i-1][0]} ${p[1]+4} ${p[0]} ${pts[i-1][1]-4} ${p}`:p).join(' ')}" fill="none" stroke="#f0c98f" stroke-width="24" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M${pts.map((p,i)=>i?`C${pts[i-1][0]} ${p[1]+4} ${p[0]} ${pts[i-1][1]-4} ${p}`:p).join(' ')}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`+
- AREA.map((a,i)=>{const k=clamp(S.done-i*3,0,3),lock=S.done<i*3;return`<button class="pl ${lock?'lock':k<3?'next':''}" data-p="${i}" aria-label="${a.name}${lock?', закрыто':''}" style="left:${a.x}%;top:${a.y}%"><img alt="" src="${placeURL(i)}"><b>${a.name}</b><i>${[0,1,2].map(n=>`<u class="${n<k?'d':''}"></u>`).join('')}</i></button>`}).join('')+
- `<button class="pl" data-p="shop" style="left:76%;top:90%"><img alt="" src="${placeURL(5)}"><b>Лавка</b></button><button class="pl" data-p="wear" style="left:76%;top:51%"><img alt="" src="${placeURL(6)}"><b>Гардероб</b></button>`;
+ AREA.map((a,i)=>{const k=clamp(S.done-i*3,0,3),lock=S.done<i*3;return`<button class="pl ${lock?'lock':k<3?'next':''}" data-p="${i}" aria-label="${a.name}${lock?', закрыто':''}" style="left:${a.x}%;top:${a.y}%"><img alt="" src="${placeURL(i)}"><b>${a.name}</b><i class="num">${lock?'':'★ '+[0,1,2].reduce((q,n)=>q+starsOf(i*3+n),0)+' из 9'}</i></button>`}).join('')+
+ `<button class="pl" data-p="shop" style="left:76%;top:90%"><img alt="" src="${placeURL(5)}"><b>Лавка</b></button><button class="pl" data-p="wear" style="left:76%;top:51%"><img alt="" src="${placeURL(6)}"><b>Гардероб</b></button><button class="pl ${S.done<3?'lock':''}" data-p="inf" style="left:74%;top:13%"><img alt="" src="${placeURL(7)}"><b>Бесконечная зима</b>${S.best?`<i class="num">Рекорд ${S.best}</i>`:''}</button>`;
  const nx=$('road').querySelector('.next');if(nx)nx.scrollIntoView({block:'center'});
 }
 function openShop(){
@@ -899,9 +999,14 @@ function buy(id){
  if(cost===undefined||cost>S.gold)return;S.gold-=cost;if(u)S.up[id]++;else S.bag[id]++;save();sfx.coin();drawShop();
 }
 let acts=[];
-function dlg(html,bs){acts=bs.filter(Boolean);$('card').innerHTML=html+acts.map((b,i)=>`<button class="big ${b[2]?'w':''}" data-d="${i}">${b[0]}</button>`).join('');$('dlg').hidden=false;$('dlg').scrollTop=0}
-function pause(){if(mode!=='fight'||paused||!G||G.over)return;paused=true;G.charge=-1;inp.l=inp.r=0;inp.to=null;dlg('<h2>Пауза</h2>',[['Продолжить',()=>{$('dlg').hidden=true;paused=false}],['Одной рукой: '+(S.one?'да':'нет'),()=>{flip();layout();paused=false;pause()},1],['Звук: '+(S.snd?'включён':'выключен'),()=>{S.snd=!S.snd;save();paused=false;pause()},1],['Вибрация: '+(S.vib?'включена':'выключена'),()=>{S.vib=!S.vib;save();paused=false;pause();vib(30)},1],['Уйти на карту',()=>{openMap()},1]])}
-function help(){dlg(`<h2>Как играть</h2><ul><li><b>Одной рукой:</b> ведите пальцем в стороны, чтобы ходить. Потяните вниз, чтобы натянуть бросок, и отпустите. Верните палец вверх, если передумали.</li><li><b>Кнопками:</b> стрелки и «Бросок». Чем дольше держите, тем дальше летит.</li><li><b>Кидайте в мир вокруг.</b> Жёлтая стрелка показывает куда: сосульки, окна, деревья, тонкий лёд. До дальних предметов достаёт сильный бросок.</li><li><b>Уклоняйтесь</b> от красных меток на снегу. На льду скользко.</li><li><b>Укрытия</b> ломаются с двух попаданий, камень и снежный ком сносят их сразу.</li><li><b>Выбирайте снаряд</b> над кнопками. Запас пополняется в лавке.</li><li><b>«Супер»</b> бьёт по всем. Энергия копится за попадания, три деления дают лавину.</li><li><b>Сбивайте санки</b> с подарком, в нём монеты.</li></ul><p>На компьютере: стрелки, пробел, 1–5, E.</p>`,[['Понятно',()=>{$('dlg').hidden=true}]])}
+function dlg(html,bs){acts=bs.filter(Boolean);$('card').innerHTML=html+acts.map((b,i)=>`<button class="big ${b[2]===1?'w':b[2]||''}" data-d="${i}">${b[0]}</button>`).join('');$('dlg').hidden=false;$('dlg').scrollTop=0}
+function pause(){
+ if(mode!=='fight'||paused||!G||G.over||!$('dlg').hidden)return;
+ paused=true;G.charge=-1;inp.l=inp.r=0;inp.to=null;
+ const sw=(n,k,f)=>[`${n}<small>${S[k]?'да':'нет'}</small>`,()=>{S[k]=!S[k];save();if(f)f();paused=false;$('dlg').hidden=true;pause()},'w half'];
+ dlg('<h2>Пауза</h2>',[['Продолжить',()=>{$('dlg').hidden=true;paused=false}],sw('Одной рукой','one',()=>{ctl();layout()}),sw('Звук','snd'),sw('Музыка','mus'),sw('Вибрация','vib',()=>vib(30)),['Уйти на карту',()=>openMap(),'w']]);
+}
+function help(){dlg(`<h2>Как играть</h2><ul><li><b>Одной рукой:</b> ведите пальцем в стороны, чтобы ходить. Потяните вниз, чтобы натянуть бросок, и отпустите. Верните палец вверх, если передумали.</li><li><b>Кнопками:</b> стрелки и «Бросок». Чем дольше держите, тем дальше летит.</li><li><b>Кидайте в мир вокруг.</b> Жёлтая стрелка показывает куда: сосульки, окна, деревья, тонкий лёд. До дальних предметов достаёт сильный бросок.</li><li><b>Уклоняйтесь</b> от красных меток на снегу. На льду скользко.</li><li><b>Укрытия</b> ломаются с двух попаданий, камень и снежный ком сносят их сразу.</li><li><b>Выбирайте снаряд</b> над кнопками. Запас пополняется в лавке.</li><li><b>«Супер»</b> бьёт по всем. Энергия копится за попадания, три деления дают лавину.</li><li><b>Щит</b> открывается, когда соперник замахивается. Камень его ломает.</li><li><b>Приём босса</b> виден по кругу под ногами. Снеговика можно сбить, вратарю в это время не кидайте, от йети ищите просвет.</li><li><b>Сбивайте санки</b> с подарком, в нём монеты.</li></ul><p>На компьютере: стрелки, пробел, 1–5, E.</p>`,[['Понятно',()=>{$('dlg').hidden=true}]])}
 function sndIcon(){$('snd').innerHTML=`<svg viewBox="0 0 22 22"><path d="M2 8h4l6-5v16l-6-5H2z" fill="#10264a"/>${S.snd?'<path d="M15 7q3 4 0 8M18 4q5 7 0 14" fill="none" stroke="#10264a" stroke-width="2"/>':'<path d="m15 8 6 6m0-6-6 6" stroke="#d92b3f" stroke-width="2.5"/>'}</svg>`}
 
 /* ---------- гардероб ---------- */
@@ -983,7 +1088,7 @@ $('use').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-h]')
 $('sp').addEventListener('pointerdown',e=>{audio();if(canPlay())superHit()});
 $('bp').onclick=pause;$('play').onclick=()=>S.done?openMap():start(0);$('how').onclick=help;$('dress').onclick=()=>openWear('title');$('wopts').onclick=e=>{const b=e.target.closest('[data-w]');if(b)wearPick(b.dataset.w,b.dataset.v)};$('mback').onclick=openTitle;$('sback').onclick=openMap;
 $('snd').onclick=()=>{S.snd=!S.snd;save();sndIcon()};
-$('road').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='shop'){openShop();return}if(b.dataset.p==='wear'){openWear();return}const i=+b.dataset.p;if(S.done<i*3){sfx.no();return}start(Math.min(S.done,i*3+2))};
+$('road').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='shop'){openShop();return}if(b.dataset.p==='wear'){openWear();return}if(b.dataset.p==='inf'){if(S.done<3){dlg('<h2>Пока закрыто</h2><p>«Бесконечная зима» откроется, когда вы победите босса во дворе.</p>',[['Понятно',()=>{$('dlg').hidden=true}]]);return}endless();return}const i=+b.dataset.p;if(S.done<i*3){sfx.no();return}stage(i)};
 $('goods').onclick=e=>{const b=e.target.closest('[data-b]');if(b)buy(b.dataset.b)};
 $('card').onclick=e=>{const b=e.target.closest('[data-d]');if(b)acts[+b.dataset.d][1]()};
 for(const k of['click','touchend'])document.addEventListener(k,audio);
@@ -1004,7 +1109,8 @@ addEventListener('keyup',e=>{const k=e.code;if(k==='ArrowLeft'||k==='KeyA')inp.l
 
 document.querySelectorAll('[data-i]').forEach(e=>e.src=iconURL(e.dataset.i));
 openTitle();requestAnimationFrame(frame);
-window.snezhki={get G(){return G},S,inp,AMMO,start,step,draw,SCN,HOT,hitHot,crackIce,setHots,wave,set theme(v){theme=v;bgC=makeBg(v)},makeBg,hurtFoe,wavesOf,AREA,chargeOn,throwBall,superHit,useHeal,PMIN,PMAX,get FW(){return FW}};
+if('serviceWorker'in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.snezhki={get G(){return G},S,inp,AMMO,start,step,draw,kid,heroLook,bossAct,perks,foe,typed,FOES,BOSS,SCN,HOT,hitHot,crackIce,setHots,wave,set theme(v){theme=v;bgC=makeBg(v)},makeBg,hurtFoe,wavesOf,AREA,chargeOn,throwBall,superHit,useHeal,PMIN,PMAX,get FW(){return FW}};
 }
 </script>
 </body>
